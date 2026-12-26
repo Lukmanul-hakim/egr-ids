@@ -80,3 +80,19 @@ def test_mode_A_abaikan_ml_hanya_suricata():
     mesin = m("A")
     assert mesin.flow(100.0, "10.0.0.9", 80, skor=0.99, kelas="port_scan").level == 0
     assert mesin.alert_suricata(100.0, "10.0.0.9", 1000002, "scan").level == 3
+
+
+def test_alert_port_scan_lokal_tidak_dibuang():
+    """Aturan port scan lokal berprioritas 3, tetapi harus tetap sampai ke mesin bukti."""
+    import json
+
+    from egr.pipeline import baca_alert_suricata
+
+    def baris(sid):
+        return json.dumps({"timestamp": "2026-12-26T10:54:38.589567+0000", "event_type": "alert",
+                           "src_ip": "192.168.56.20", "dest_ip": "192.168.56.10",
+                           "alert": {"signature_id": sid, "signature": "x", "severity": 3}},
+                          separators=(",", ":"))
+
+    assert baca_alert_suricata(baris(1000002), "192.168.56.10")["ip"] == "192.168.56.20"
+    assert baca_alert_suricata(baris(2210000), "192.168.56.10") is None

@@ -55,7 +55,7 @@ Diuji di 2 VM pada 26 Desember 2026: 50 sesi (10 per skenario), terdiri dari 40 
 
 | Mode | Serangan ditindak | IP sah salah ditindak |
 |---|---|---|
-| A: Suricata saja | 10 dari 40 | 3 dari 100 |
+| A: Suricata saja | 30 dari 40 | 3 dari 100 |
 | B: AI + ambang | 40 dari 40 | 25 dari 100 |
 | C: AI + ketekunan | 40 dari 40 | 0 dari 100 |
 | D: lengkap | 40 dari 40 | 0 dari 100 |
@@ -70,14 +70,19 @@ Rata-rata per skenario. MTTD adalah detik dari awal serangan sampai tindakan per
 | Brute force lambat | A | 0,00 | 0,00 | 0,00 | 0,05 | - |
 | | B | 0,62 | 1,00 | 0,73 | 0,45 | 0,87 |
 | | C dan D | 1,00 | 1,00 | 1,00 | 0,00 | 245,85 |
-| Port scan | A | 0,00 | 0,00 | 0,00 | 0,00 | - |
+| Port scan | A | 1,00 | 1,00 | 1,00 | 0,00 | 1,04 |
 | | B | 0,88 | 1,00 | 0,92 | 0,15 | 1,04 |
 | | C dan D | 1,00 | 1,00 | 1,00 | 0,00 | 1,04 |
-| Port scan lambat | A | 0,00 | 0,00 | 0,00 | 0,10 | - |
+| Port scan lambat | A | 0,93 | 1,00 | 0,95 | 0,10 | 30,51 |
 | | B | 0,72 | 1,00 | 0,80 | 0,35 | 3,31 |
 | | C dan D | 1,00 | 1,00 | 1,00 | 0,00 | 18,58 |
 | Normal saja | A, C, D | - | - | - | 0,00 | - |
 | | B | - | - | - | 0,10 | - |
+
+> **Koreksi 27 Desember 2026:** versi awal menulis 10 dari 40 untuk mode A. Alert port scan Suricata
+> terbuang oleh penyaring prioritas di `egr/pipeline.py`. Setelah diperbaiki dan dihitung ulang dari
+> rekaman yang sama, mode A menjadi 30 dari 40. Mode B, C, dan D tidak berubah. Video demo dibuat
+> sebelum koreksi ini.
 
 Data per sesi ada di [hasil/hasil_final.csv](hasil/hasil_final.csv). Catatan lengkap, termasuk hasil
 sebelum aturan Suricata diubah, ada di [hasil/hasil_evaluasi_vm.md](hasil/hasil_evaluasi_vm.md).

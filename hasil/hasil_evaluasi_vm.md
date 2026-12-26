@@ -57,3 +57,9 @@ A 10/40 | 3 ; B 40/40 | 25 ; C 40/40 | 0 ; D 40/40 | 0.
 | port_scan_lambat | A | 0 | 0 | 0 | 0.10 | - |
 | port_scan_lambat | B | 0.72 | 1 | 0.80 | 0.35 | 3.31 |
 | port_scan_lambat | C,D | 1.00 | 1 | 1.00 | 0.00 | 18.58 |
+
+## Koreksi mode A (27 Des 2026)
+Penyaring di egr/pipeline.py membuang alert port scan (prioritas 3). Setelah diperbaiki dan dihitung ulang
+dari rekaman final yang sama, mode A menjadi 30/40 serangan dan tetap 3/100 salah tindak. Port scan 10/10
+(MTTD 1,04 detik), port scan lambat 10/10 (MTTD 30,51 detik), brute force lambat tetap 0/10.
+Angka mode A sebelum bagian ini memakai penyaring lama. Mode B, C, dan D identik.

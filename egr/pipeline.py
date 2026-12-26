@@ -46,8 +46,9 @@ def baca_alert_suricata(baris, target_ip):
     if '"event_type":"alert"' not in baris:
         return None
     e = json.loads(baris)
-    # Hanya aturan deteksi (severity 1-2). Aturan bawaan "stream/decoder" (3) terlalu berisik.
-    if e["alert"]["severity"] > 2:
+    # Aturan lokal proyek (SID 1000000-1999999) selalu dipakai; aturan port scan berprioritas 3.
+    # Aturan bawaan "stream/decoder" yang juga berprioritas 3 terlalu berisik, jadi dibuang.
+    if e["alert"]["severity"] > 2 and not 1000000 <= e["alert"]["signature_id"] < 2000000:
         return None
     ip = e["src_ip"] if e["src_ip"] != target_ip else e["dest_ip"]
     return {"waktu": datetime.fromisoformat(e["timestamp"]).timestamp(), "ip": ip,
