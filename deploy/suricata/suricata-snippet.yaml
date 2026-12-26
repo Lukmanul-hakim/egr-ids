@@ -1,0 +1,17 @@
+# Sesuaikan empat bagian ini di /etc/suricata/suricata.yaml pada VM target.
+# (Bagian ini sudah ada di berkas aslinya; ubah nilainya, jangan ditempel dua kali.)
+
+# 1. IP yang dilindungi
+vars:
+  address-groups:
+    HOME_NET: "[192.168.56.10/32]"
+
+# 2. Antarmuka host-only (cek namanya dengan: ip -br a)
+af-packet:
+  - interface: enp0s8
+
+# 3. Hanya aturan lokal proyek ini (tanpa ET Open), sama dengan yang diuji
+rule-files:
+  - /etc/suricata/rules/egr.rules
+
+# 4. eve-log harus aktif dan memuat jenis "alert" (bawaan Ubuntu sudah begitu)

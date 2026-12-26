@@ -1,0 +1,13 @@
+[Unit]
+Description=EGR-IDS Pipa deteksi (Lapisan 1-2 + bukti)
+After=egr-ai.service egr-soar.service suricata.service
+Wants=egr-ai.service egr-soar.service
+[Service]
+WorkingDirectory=/opt/egr
+Environment=EGR_CONFIG=/opt/egr/config/config.yaml
+ExecStart=/opt/egr/venv/bin/python -m egr.pipeline
+Restart=on-failure
+User=root
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+# Konfigurasi utama. Nilai ambang TIDAK ditulis di sini:
+# ambang ditulis oleh ml/kalibrasi.py -> models/ambang.json
+jaringan:
+  target_ip: 192.168.56.10        # VM Ubuntu (yang dilindungi)
+  antarmuka: auto                 # auto = cari antarmuka yang memiliki target_ip
+  # Port pengelolaan lab, tidak ikut dianalisis
+  port_abaikan: [443, 8088, 9000]
+
+flow:
+  idle_timeout_detik: 5           # koneksi diam 5 detik dianggap selesai
+  active_timeout_detik: 60        # koneksi panjang dipotong tiap 60 detik
+
+ai:
+  url: http://127.0.0.1:8001
+
+bukti:
+  jendela_pendek_detik: 30
+  jendela_panjang_detik: 600
+  jeda_alert_detik: 60            # alert berlevel sama dari IP sama tidak diulang dalam 60 detik
+
+respons:
+  mode: D                         # A, B, C, atau D (lihat README)
+  pemicu: wazuh                   # wazuh = lewat SIEM; langsung = lewati SIEM (hanya untuk uji)
+  soar_url: http://127.0.0.1:8088
+  durasi_blokir_detik: 600        # blokir lepas otomatis setelah 10 menit
+  durasi_batasi_detik: 300
+  # IP yang tidak pernah diblokir atau dibatasi
+  whitelist: [127.0.0.1, 192.168.56.1, 192.168.56.10]
+
+log:
+  folder: /var/log/egr

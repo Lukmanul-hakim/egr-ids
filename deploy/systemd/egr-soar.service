@@ -1,0 +1,12 @@
+[Unit]
+Description=EGR-IDS SOAR (Lapisan 5)
+After=network.target
+[Service]
+WorkingDirectory=/opt/egr
+Environment=EGR_CONFIG=/opt/egr/config/config.yaml
+ExecStart=/opt/egr/venv/bin/uvicorn egr.soar:app --host 0.0.0.0 --port 8088
+Restart=on-failure
+User=root
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+[Install]
+WantedBy=multi-user.target

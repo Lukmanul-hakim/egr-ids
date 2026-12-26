@@ -1,0 +1,11 @@
+[Unit]
+Description=EGR-IDS Layanan AI (Lapisan 3)
+After=network.target
+[Service]
+WorkingDirectory=/opt/egr
+Environment=EGR_CONFIG=/opt/egr/config/config.yaml
+ExecStart=/opt/egr/venv/bin/uvicorn egr.layanan_ai:app --host 127.0.0.1 --port 8001
+Restart=on-failure
+User=egr
+[Install]
+WantedBy=multi-user.target

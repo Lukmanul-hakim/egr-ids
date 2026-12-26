@@ -1,0 +1,12 @@
+# Aturan Suricata ringkas untuk lab EGR-IDS. Bukti B4 (konfirmasi berbasis tanda tangan).
+# Versi 2 (dipakai untuk hasil final). Versi awal: egr.rules.v1. Tanpa ruleset ET Open.
+# SID lokal mulai 1000000.
+alert tcp any any -> $HOME_NET 22 (msg:"EGR SSH brute force (banyak koneksi)"; \
+  flow:to_server; flags:S; threshold:type both, track by_src, count 10, seconds 30; \
+  classtype:attempted-recon; sid:1000001; rev:1;)
+alert tcp any any -> $HOME_NET ![22,80] (msg:"EGR port scan (banyak port, SYN)"; \
+  flags:S; threshold:type both, track by_src, count 10, seconds 60; \
+  classtype:network-scan; sid:1000002; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"EGR Slowloris (header lambat)"; \
+  flow:to_server,established; content:"X-"; threshold:type threshold, track by_src, \
+  count 50, seconds 30; classtype:web-application-attack; sid:1000003; rev:1;)

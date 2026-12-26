@@ -1,0 +1,20 @@
+# Rekaman jaringan, data turunan, dan model tidak ikut repo
+data/*
+!data/.gitkeep
+*.pcap
+*.pcapng
+*.eve.json
+models/*.json
+# Rahasia
+kunci
+*.key
+*.pem
+id_*
+.env
+wazuh-install-files.tar
+wazuh-passwords.txt
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
