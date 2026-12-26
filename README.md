@@ -123,7 +123,7 @@ Laptop yang dipakai: Windows, Intel i5-1135G7, RAM 24 GB, VirtualBox.
 |---|---|---|
 | Sistem | Ubuntu Server 24.04 | Ubuntu Server 24.04 |
 | Pengguna | `labuser` | `labuser` |
-| RAM / CPU / disk | 12 GB / 4 / 50 GB | sekitar 3 GB / 2 / 20 GB |
+| RAM / CPU / disk | 12 GB / 4 / 50 GB | 3 GB / 2 / 50 GB |
 | Adaptor 1 (`enp0s3`) | NAT | NAT |
 | Adaptor 2 (`enp0s8`) | Host-only | Host-only |
 | IP host-only | 192.168.56.10 | 192.168.56.20, .21, .22 |
