@@ -10,6 +10,8 @@ bertingkat. IP tidak langsung diblokir hanya karena skor model AI tinggi.
 > **Hanya untuk lab terisolasi milik sendiri.** Jangan menjalankan skrip serangan ke jaringan atau
 > komputer orang lain.
 
+**Video demo:** https://youtu.be/C2xx6eUwwos
+
 **Isi:** [Cara kerja](#cara-kerja) · [Hasil uji](#hasil-uji) · [Keterbatasan](#keterbatasan) · [Mengulang lab](#mengulang-lab-dengan-2-vm) · [Privasi](#privasi-dan-keamanan) · [Struktur](#struktur-repo)
 
 ## Cara kerja
@@ -314,4 +316,4 @@ Pada `dev/`, sandi akun lab sekali pakai diisi lewat variabel `EGR_SSH_SANDI`.
 
 ## Video demo
 
-Tautan akan ditambahkan setelah video selesai.
+[Tonton video demo di YouTube](https://youtu.be/C2xx6eUwwos)
