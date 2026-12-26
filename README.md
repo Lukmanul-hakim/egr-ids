@@ -82,6 +82,20 @@ Rata-rata per skenario. MTTD adalah detik dari awal serangan sampai tindakan per
 Data per sesi ada di [hasil/hasil_final.csv](hasil/hasil_final.csv). Catatan lengkap, termasuk hasil
 sebelum aturan Suricata diubah, ada di [hasil/hasil_evaluasi_vm.md](hasil/hasil_evaluasi_vm.md).
 
+### MTTR (waktu respons)
+
+MTTR di sini adalah jeda dari alert dibuat sampai SOAR membatasi atau memblokir IP, lewat Wazuh. Datanya
+dari log percobaan langsung di VM, terpisah dari 50 sesi di atas.
+
+| Serangan | Jumlah tindakan | Rata-rata | Median | Rentang |
+|---|---|---|---|---|
+| Port scan | 5 | 1,19 detik | 1,22 detik | 0,24 sampai 2,03 detik |
+| Brute force | 2 (dari 1 serangan) | 0,37 detik | 0,37 detik | 0,20 sampai 0,54 detik |
+| Semua | 7 | 0,96 detik | 1,11 detik | 0,20 sampai 2,03 detik |
+
+Satu tindakan lain (207,08 detik) **tidak dihitung**, karena terjadi saat sambungan Wazuh ke SOAR masih
+diperbaiki. Semua baris, termasuk yang dikeluarkan, ada di [hasil/mttr_langsung.csv](hasil/mttr_langsung.csv).
+
 Rantai otomatis dari deteksi sampai Wazuh juga dicoba langsung di VM. Tangkapan layar ini diambil
 sebelum model dilatih ulang. IP `.1` di dalamnya adalah komputer analis yang sah, jadi alert L1
 untuk IP itu adalah alarm palsu.
@@ -102,8 +116,8 @@ untuk IP itu adalah alarm palsu.
   pemantau yang mengecek 10 port tiap 10 detik mencapai L3 pada mode B, C, dan D. IP seperti ini
   perlu masuk whitelist.
 - **Serangan lambat terdeteksi lambat.** Brute force lambat baru ditindak setelah rata-rata 245,85 detik.
-- **Angka di tabel berasal dari pemutaran ulang rekaman**, bukan dari blokir langsung. MTTR belum
-  diukur dalam evaluasi 50 sesi ini.
+- **Metrik deteksi dan MTTD berasal dari pemutaran ulang rekaman**, bukan dari blokir langsung.
+- **Data MTTR sedikit:** hanya 7 tindakan dari percobaan langsung, dan hanya satu serangan brute force.
 - **Data latih kecil dan dari lab yang sama:** 1.132 koneksi, hanya 42 di antaranya brute force.
   Hasil ini tidak berlaku otomatis untuk jaringan lain.
 - **Ambang skor dan kecocokan SHAP dihitung dari sesi latih yang sama,** tanpa data validasi terpisah.

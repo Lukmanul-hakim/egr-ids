@@ -1,0 +1,9 @@
+waktu_utc,ip,serangan,tindakan,mttr_ms,dipakai,catatan
+2026-12-25T22:53:53,192.168.56.20,port_scan,blokir,207081,tidak,jalur Wazuh ke SOAR masih diperbaiki
+2026-12-25T22:56:42,192.168.56.20,port_scan,blokir,1216,ya,
+2026-12-26T13:50:23,192.168.56.20,port_scan,blokir,2034,ya,
+2026-12-26T15:13:58,192.168.56.20,port_scan,blokir,1356,ya,
+2026-12-26T15:52:48,192.168.56.20,port_scan,blokir,1113,ya,
+2026-12-26T15:55:56,192.168.56.20,brute_force,batasi,535,ya,
+2026-12-26T15:56:00,192.168.56.20,brute_force,blokir,203,ya,serangan yang sama dengan baris sebelumnya
+2026-12-26T15:59:38,192.168.56.20,port_scan,blokir,242,ya,
